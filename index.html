@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hplix — The Superapp for Work</title>
+<link rel="icon" type="image/png" href="assets/hplix-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<style>
+/* ===== DESIGN TOKENS ===== */
+:root{
+  /* Colors — Core */
+  --ink:#1a1a1a;
+  --white:#ffffff;
+  --bg-light:#fff;
+  --bg-subtle:#f7f7f7;
+  /* Colors — Neutrals */
+  --gray-900:#0A0A0A;
+  --gray-800:#1F1F1F;
+  --gray-700:#353535;
+  --gray-600:#3b3b3b;
+  --gray-500:#444;
+  --gray-400:#616161;
+  --gray-300:#777;
+  --gray-200:#b4b4b4;
+  --gray-100:#d7d7d7;
+  --gray-50:#eee;
+  /* Colors — Dark surfaces */
+  --surface-dark:linear-gradient(270deg,#0A0A0A 0%,#1F1F1F 100%);
+  /* Gradients — Text */
+  --grad-title-dark:linear-gradient(90deg,#3B3B3B 0%,#0A0A0A 100%);
+  --grad-title-light:linear-gradient(90deg,#FFF 0%,#bfbfbf 100%);
+  /* Spacing */
+  --space-xs:4px;
+  --space-sm:8px;
+  --space-md:16px;
+  --space-lg:24px;
+  --space-xl:32px;
+  --space-2xl:48px;
+  --space-section:120px;
+  /* Typography */
+  --font:'Plus Jakarta Sans',sans-serif;
+  --fs-xs:11.5px;
+  --fs-sm:12px;
+  --fs-body:13px;
+  --fs-md:14px;
+  --fs-lg:16px;
+  --fs-xl:17px;
+  --fs-h2:44px;
+  --fs-h1:48px;
+  /* Radius */
+  --r-sm:8px;
+  --r-md:12px;
+  --r-lg:16px;
+  /* Transitions */
+  --ease-out:cubic-bezier(.4,0,.2,1);
+}
+
+/* ===== RESET ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:var(--font);color:var(--ink);background:var(--bg-light);overflow-x:hidden}
+a{text-decoration:none;color:inherit}button{font-family:inherit;cursor:pointer;border:none;background:none}
+.ctn{max-width:1200px;margin:0 auto;padding-inline:var(--space-lg)}
+
+/* ===== HEADER ===== */
+.hdr{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.06)}
+.hdr-inner{display:flex;align-items:center;justify-content:space-between;height:57px;max-width:1200px;margin:0 auto;padding-inline:24px}
+.hdr-logo{display:flex;align-items:center;flex-shrink:0}
+.hdr-logo svg{height:30px;width:auto}
+.hdr-nav{display:flex;align-items:center;gap:26px}
+.hdr-nav a,.hdr-nav .nav-products-trigger{font-size:13px;font-weight:500;color:#353535;transition:color .15s;white-space:nowrap;cursor:pointer;background:none;border:none;font-family:inherit;padding:0;display:inline-flex;align-items:center;gap:4px}
+.hdr-nav a:hover,.hdr-nav .nav-products-trigger:hover{color:#1a1a1a}
+.nav-products{position:relative}
+.nav-products-trigger svg{width:12px;height:12px;transition:transform .2s}
+.nav-products:hover .nav-products-trigger svg{transform:rotate(180deg)}
+.nav-flyout{position:absolute;top:calc(100% + 12px);left:-16px;min-width:360px;background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.08);padding:8px;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .18s,visibility .18s,transform .18s;z-index:200;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.nav-products:hover .nav-flyout{opacity:1;visibility:visible;transform:translateY(0)}
+.nav-flyout a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;font-size:13px;font-weight:500;color:#353535;transition:background .12s;white-space:nowrap}
+.nav-flyout a:hover{background:#f5f5f5}
+.nav-flyout a img{width:20px;height:20px;flex-shrink:0}
+.hdr-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 20px;font-size:var(--fs-md);font-weight:600;border-radius:var(--r-md);border:none;cursor:pointer;transition:opacity .15s,border-color .15s,background .15s;white-space:nowrap;line-height:1}
+.btn-dark{background:var(--ink);color:var(--white)}
+.btn-dark:hover{opacity:.85}
+.btn-white{background:var(--white);color:var(--ink)}
+.btn-white:hover{opacity:.9}
+.btn-ghost{background:transparent;border:1px solid rgba(0,0,0,.13);color:rgba(0,0,0,.7);padding:0 21px}
+.btn-ghost:hover{border-color:rgba(0,0,0,.25);background:rgba(0,0,0,.02)}
+.btn-ghost--light{background:transparent;border:1px solid rgba(255,255,255,.13);color:rgba(255,255,255,.9);padding:0 21px}
+.btn-ghost--light:hover{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.04)}
+.btn-sm{height:34px;padding:0 14px;font-size:var(--fs-body);border-radius:var(--r-sm)}
+/* Header-specific btn overrides */
+.btn-login{font-size:var(--fs-body);font-weight:600;padding:8px 16px;color:var(--gray-500);border:1px solid var(--gray-100);border-radius:var(--r-sm);background:var(--white);transition:background .15s}
+.btn-login:hover{background:#f8f8f8}
+.btn-signup{font-size:var(--fs-body);font-weight:600;padding:8px 16px;color:var(--white);background:var(--ink);border-radius:var(--r-sm);transition:opacity .15s}
+.btn-signup:hover{opacity:.85}
+
+/* ===== HERO ===== */
+.hero{position:relative;height:clamp(800px,100vh,1100px);overflow:hidden;background:#e8e8e8;display:flex;flex-direction:column}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,#FFF 30%,rgba(245,245,245,.80) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.hero-upper{position:relative;z-index:2;flex:1;display:flex;align-items:center}
+.hero-content{display:flex;align-items:center;justify-content:space-between;gap:48px;width:100%}
+.hero-text{flex:1;max-width:700px}
+.hero-h1{font-size:48px;font-weight:700;line-height:1.2;letter-spacing:-2.1px;margin-bottom:16px;background:linear-gradient(90deg,#3B3B3B 0%,#0A0A0A 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:17px;line-height:1.5;color:rgba(0,0,0,.75);max-width:580px;margin-bottom:24px;font-weight:400}
+.hero-ctas{display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+
+/* Constellation */
+.hero-visual{flex-shrink:0;width:308px;height:308px}
+.constellation-svg{width:100%;height:100%;overflow:hidden}
+.c-orbit{animation:c-spin 55s linear infinite;transform-origin:185.5px 185.5px}
+@keyframes c-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.c-upright{animation:c-unspin 55s linear infinite}
+@keyframes c-unspin{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+.c-pulse-fwd,.c-pulse-rev,.c-pulse-ring{stroke-linecap:round}
+.c-pulse-fwd{stroke-dasharray:25 345;animation:c-dash-fwd 3.5s ease-in-out infinite}
+@keyframes c-dash-fwd{0%{stroke-dashoffset:370}100%{stroke-dashoffset:0}}
+.c-pulse-rev{stroke-dasharray:18 352;animation:c-dash-rev 4s ease-in-out infinite}
+@keyframes c-dash-rev{0%{stroke-dashoffset:0}100%{stroke-dashoffset:370}}
+.c-pulse-ring{stroke-dasharray:15 120;animation:c-dash-ring 4.5s ease-in-out infinite}
+@keyframes c-dash-ring{0%{stroke-dashoffset:135}100%{stroke-dashoffset:0}}
+
+/* UI Showcase */
+.hero-lower{position:relative;z-index:2;overflow:hidden}
+.hero-showcase-inner{width:2624px;margin-left:50%;transform:translateX(-50%)}
+.hero-showcase-inner img{width:100%;height:auto;display:block}
+.hero-decor{position:absolute;bottom:0;left:0;right:0;height:60px;z-index:3}
+.hero-decor svg{position:absolute;bottom:0;width:100%;height:100%}
+
+/* ===== SHARED SECTION ===== */
+.sec-label{font-size:var(--fs-sm);font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--gray-200);margin-bottom:var(--space-xs)}
+.sec-label--light{color:rgba(255,255,255,.35)}
+.sec-title{font-size:var(--fs-h2);font-weight:700;line-height:1.25;letter-spacing:-1.76px;margin-bottom:var(--space-md)}
+.sec-title--dark{background:var(--grad-title-dark);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sec-title--light{background:var(--grad-title-light);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sec-desc{font-size:var(--fs-lg);line-height:1.5;color:var(--gray-600);letter-spacing:-.24px;max-width:600px}
+.sec-desc--light{color:rgba(255,255,255,.55)}
+
+/* Figma card style */
+.card-glass{border-radius:16px;border:1px solid #eee;background:linear-gradient(180deg,#FFF 30%,rgba(245,245,245,.80) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+
+/* ===== PROBLEM ===== */
+.sec-problem{background:#fff;padding:100px 0 12px;border-bottom:1px solid #f4f4f4}
+.prob-header{margin-bottom:24px}
+.prob-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.prob-card{padding:25px;border-right:1px solid #eee}
+.prob-card:last-child{border-right:none}
+.prob-lottie{width:128px;height:128px;margin-bottom:8px;border-radius:12px}
+.prob-card h3{font-size:16px;font-weight:700;margin-bottom:8px;letter-spacing:-.24px;color:#1a1a1a}
+.prob-card p{font-size:13px;line-height:1.5;color:#616161}
+.prob-connector{padding-top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-xs)}
+.prob-connector-text{font-size:var(--fs-lg);line-height:1.5;color:var(--gray-600);letter-spacing:-.24px}
+.prob-connector-line{width:1px;height:79px;margin-left:var(--space-lg);border-left:1px dashed var(--gray-50);background:none}
+
+/* ===== TRUST BADGES ===== */
+.sec-trust{background:var(--bg-light);padding:48px 0 64px;border-bottom:1px solid #f4f4f4}
+.trust-desc{font-size:var(--fs-lg);line-height:1.5;color:var(--gray-400);text-align:center;letter-spacing:-.24px;margin-bottom:var(--space-lg)}
+.trust-badges{display:flex;align-items:center;justify-content:center;gap:var(--space-xl)}
+.trust-badge{display:flex;align-items:center;gap:2px}
+.trust-badge-wreath{width:18px;height:48px;flex-shrink:0}
+.trust-badge-text{display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap}
+.trust-badge-text strong{font-size:var(--fs-lg);font-weight:800;color:var(--ink);letter-spacing:-.32px;line-height:1}
+.trust-badge-text span{font-size:var(--fs-body);font-weight:400;color:var(--gray-400);letter-spacing:-.195px;line-height:1}
+
+/* ===== SOLUTIONS ===== */
+.sol-connector{display:flex;align-items:flex-start;padding-bottom:var(--space-xs)}
+.sol-connector-line{width:1px;height:48px;margin-left:var(--space-lg);margin-bottom:var(--space-xs);border-left:1px dashed var(--gray-50);background:none;position:relative}
+.sol-connector-line::after{content:'';position:absolute;bottom:-5px;left:-4px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--gray-50)}
+.sec-solutions{background:#fff;padding:0 0 120px}
+.sol-header{margin-bottom:28px}
+.sol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sol-card{padding:25px;display:flex;flex-direction:column;gap:8px;transition:transform .35s ease}
+.sol-card-icon{width:32px;height:32px;flex-shrink:0}
+.sol-card h3{font-size:16px;font-weight:700;letter-spacing:-.24px;color:#1a1a1a}
+.sol-card p{font-size:13px;line-height:1.5;color:#616161;flex:1}
+.sol-card-link{font-size:13px;font-weight:600;color:#1a1a1a;padding-top:6px;display:inline-block}
+
+/* ===== APP PREVIEW ===== */
+.sec-preview{background:linear-gradient(270deg,#0A0A0A 0%,#1F1F1F 100%);padding:120px 0 20px;position:relative;overflow:hidden}
+.preview-decor{position:absolute;top:-1px;left:0;right:0;height:64px;z-index:3}
+.preview-decor svg{position:absolute;top:0;width:100%;height:100%}
+.preview-header{text-align:center;margin-bottom:56px;position:relative;z-index:2}
+.preview-stage{position:relative;max-width:960px;margin:0 auto;cursor:pointer;padding-bottom:48px;z-index:2}
+.preview-stack{position:relative;width:100%;aspect-ratio:1.779}
+.preview-card{position:absolute;top:0;left:0;width:100%;border-radius:14px;overflow:hidden;box-shadow:0 4px 40px rgba(0,0,0,.5);will-change:transform,opacity;transition:transform .4s cubic-bezier(.4,0,.2,1),opacity .35s ease}
+.preview-card img{width:100%;height:auto;display:block}
+.preview-card[data-pos="0"]{z-index:4;transform:none;opacity:1}
+.preview-card[data-pos="1"]{z-index:3;transform:translateY(16px) scale(.98);opacity:1}
+.preview-card[data-pos="2"]{z-index:2;transform:translateY(32px) scale(.96);opacity:1}
+.preview-card[data-pos="3"]{z-index:1;transform:translateY(32px) scale(.96);opacity:0}
+.preview-card.exiting{z-index:5;transform:translateY(20px);opacity:0;transition:transform .38s cubic-bezier(.4,0,.2,1),opacity .28s ease}
+
+/* ===== FEATURES (dark, 3D carousel) ===== */
+.sec-features{background:linear-gradient(270deg,#0A0A0A 0%,#1F1F1F 100%);padding:120px 0;overflow:hidden;position:relative}
+.feat-header{text-align:center;margin-bottom:32px}
+.feat-stage{position:relative;width:100%;max-width:900px;height:200px;margin:0 auto;cursor:grab;-webkit-user-select:none;user-select:none}
+.feat-stage:active{cursor:grabbing}
+.feat-center{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;background:#1a1a1a;border:1px solid #333;border-radius:14px;display:flex;align-items:center;justify-content:center;z-index:1}
+.feat-center svg{width:28px;height:28px}
+.feat-scene{position:absolute;top:48%;left:50%;width:0;height:0;perspective:2000px;z-index:2}
+.feat-ring{transform-style:preserve-3d;width:0;height:0}
+@keyframes feat-spin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+.feat-card{position:absolute;width:120px;background:#1e1e1bc7;border:1px solid #333;border-radius:10px;padding:12px;cursor:pointer;transition:border-color .25s,box-shadow .25s;backface-visibility:hidden}
+.feat-card:hover{border-color:#555;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+.feat-card-ic{margin-bottom:6px;line-height:0}
+.feat-card-ic img{width:16px;height:16px;opacity:.6;filter:invert(1)}
+.feat-card h4{font-size:10px;font-weight:600;color:#e0e0e0;letter-spacing:-.01em;margin-bottom:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feat-card p{font-size:9px;line-height:1.4;color:#777;max-height:0;overflow:hidden;transition:max-height .3s,margin .3s,opacity .3s;opacity:0;margin-top:0}
+.feat-card:hover p{max-height:60px;opacity:1;margin-top:4px}
+.feat-decor-bottom{position:absolute;bottom:-1px;left:0;right:0;height:64px;z-index:3}
+.feat-decor-bottom svg{position:absolute;bottom:0;width:100%;height:100%}
+
+/* ===== SECURITY ===== */
+.sec-security{background:#f7f7f7;padding:110px 0;position:relative}
+.security-header{margin-bottom:32px}
+.security-header .sec-desc{max-width:720px}
+.security-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.security-card{border-radius:12px;border:1px solid #eee;background:linear-gradient(90deg,#FFF 30%,rgba(245,245,245,.80) 100%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);padding:17px;display:flex;flex-direction:column;gap:12px}
+.security-card-icon{width:39px;height:31px;display:flex;align-items:center;justify-content:center;background:#f0f0f0;border-radius:999px;border:.5px solid rgba(55,55,55,.07);box-shadow:0 0 20px #fff,0 0 32px #fff}
+.security-card-icon svg,.security-card-icon img{width:20px;height:20px}
+.security-card h3{font-size:13px;font-weight:600;color:#1a1a1a;letter-spacing:-.01em;margin-bottom:6px}
+.security-card p{font-size:12px;line-height:1.5;color:#616161;letter-spacing:-.12px}
+
+/* ===== TESTIMONIALS ===== */
+.sec-testimonials{background:#fff;padding:100px 0 110px;overflow:hidden}
+.testimonial-header{text-align:center;padding-bottom:46px}
+.testimonial-header .sec-title{max-width:720px;margin-inline:auto}
+.testimonial-track-wrap{position:relative}
+.testimonial-track{display:flex;gap:14px;animation:testimonial-scroll 40s linear infinite;width:max-content}
+.testimonial-track:hover{animation-play-state:paused}
+@keyframes testimonial-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.testimonial-card{flex-shrink:0;width:320px;border:1px solid #eee;border-radius:14px;padding:24px 25px 25px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.testimonial-card blockquote{font-size:13.5px;line-height:1.7;color:#444;font-style:normal}
+.testimonial-author{display:flex;align-items:center;gap:10px}
+.testimonial-avatar{width:32px;height:32px;border-radius:16px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;flex-shrink:0}
+.testimonial-name{font-size:12.5px;font-weight:600;color:#1a1a1a}
+.testimonial-role{font-size:10.5px;color:#777}
+.testimonial-fade-l,.testimonial-fade-r{position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.testimonial-fade-l{left:0;background:linear-gradient(90deg,#fff,transparent)}
+.testimonial-fade-r{right:0;background:linear-gradient(270deg,#fff,transparent)}
+
+/* ===== CTA ===== */
+.sec-cta{background:linear-gradient(270deg,#0A0A0A 0%,#1F1F1F 100%);padding:120px 0;text-align:center;position:relative;overflow:hidden}
+.cta-content{position:relative;z-index:2}
+.cta-content .sec-desc{max-width:720px;margin-inline:auto}
+.cta-ctas{display:flex;gap:11px;justify-content:center;padding-top:24px;flex-wrap:wrap}
+
+/* ===== FOOTER ===== */
+.site-footer{background:linear-gradient(270deg,#0A0A0A 0%,#1F1F1F 100%);padding:72px 0 16px;border-top:.5px solid rgba(255,255,255,.1);position:relative;overflow:hidden}
+.footer-top{display:flex;gap:0}
+.footer-brand{flex:1;padding-right:40px;display:flex;flex-direction:column;gap:20px}
+.footer-brand-logo svg{height:32px;width:auto}
+.footer-brand-desc{font-size:12px;line-height:1.4;color:rgba(255,255,255,.55);letter-spacing:-.12px;max-width:240px}
+.footer-contact{display:flex;flex-direction:column;gap:12px;max-width:240px}
+.footer-contact-item{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.55);letter-spacing:-.12px}
+.footer-contact-item svg,.footer-contact-item img{width:16px;height:16px;flex-shrink:0;opacity:.55}
+.footer-col{flex:1;max-width:200px;display:flex;flex-direction:column;gap:16px}
+.footer-col-title{font-size:13px;font-weight:600;color:rgba(255,255,255,.35);letter-spacing:-.13px}
+.footer-col-links{display:flex;flex-direction:column;gap:9px}
+.footer-col-links a{font-size:12.5px;color:rgba(255,255,255,.75);letter-spacing:-.125px;padding:4px 0;transition:color .15s}
+.footer-col-links a:hover{color:#fff}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.04);padding-top:17px;margin-top:40px}
+.footer-copy{font-size:11.5px;color:rgba(255,255,255,.3)}
+.footer-socials{display:flex;gap:18px}
+.footer-socials a{font-size:11.5px;color:rgba(255,255,255,.3);transition:color .15s}
+.footer-socials a:hover{color:rgba(255,255,255,.6)}
+.footer-decor{position:absolute;bottom:0;pointer-events:none}
+.footer-decor--left{left:0}
+.footer-decor--right{right:0}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .hero-content{flex-direction:column;align-items:flex-start}
+  .hero-visual{width:240px;height:240px}
+  .prob-grid{grid-template-columns:repeat(2,1fr)}
+  .prob-card:nth-child(2n){border-right:none}
+  .prob-card:nth-child(1),.prob-card:nth-child(2){border-bottom:1px solid #eee}
+  .sol-grid{grid-template-columns:repeat(2,1fr)}
+  .security-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-top{flex-wrap:wrap;gap:32px}
+  .footer-brand{flex:1 1 100%;padding-right:0}
+  .footer-col{flex:1 1 calc(25% - 24px)}
+}
+@media(max-width:768px){
+  .hdr-nav{display:none}
+  .hero-h1{font-size:32px}
+  .hero-content{flex-direction:column;align-items:center;text-align:center;gap:24px}
+  .hero-upper{padding-top:40px}
+  .hero-text{display:flex;flex-direction:column;align-items:center}
+  .hero-sub{max-width:100%}
+  .hero-ctas{justify-content:center}
+  .hero-visual{width:300px;height:300px;margin-top:0}
+  .hero-lower{overflow-x:auto;-webkit-overflow-scrolling:touch;cursor:grab}
+  .hero-lower:active{cursor:grabbing}
+  .hero-lower::-webkit-scrollbar{display:none}
+  .hero-showcase-inner{margin-left:0;transform:none;padding-left:24px}
+  .sec-title{font-size:28px}
+  .prob-grid{grid-template-columns:1fr}
+  .prob-card{border-right:none;border-bottom:1px solid #eee}
+  .prob-card:last-child{border-bottom:none}
+  .sol-grid{grid-template-columns:1fr}
+  .preview-card{border-radius:10px}
+  .security-grid{grid-template-columns:repeat(2,1fr)}
+  .testimonial-header .sec-title{font-size:28px}
+  .trust-badges{flex-wrap:wrap;gap:24px}
+  .footer-top{flex-direction:column;gap:32px}
+  .footer-col{flex:1 1 100%;max-width:100%}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+}
+@media(max-width:480px){
+  .security-grid{grid-template-columns:1fr}
+}
+
+/* ===== LAZY REVEAL ===== */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="hdr">
+<div class="hdr-inner">
+  <a href="#" class="hdr-logo">
+    <svg width="93" height="30" viewBox="0 0 93 30" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#hdrClip)"><path d="M21.108 0.0566406H8.892C3.98108 0.0566406 0 4.03773 0 8.94864V21.1646C0 26.0756 3.98108 30.0566 8.892 30.0566H21.108C26.0189 30.0566 30 26.0756 30 21.1646V8.94864C30 4.03773 26.0189 0.0566406 21.108 0.0566406Z" fill="black"/><path d="M21.0039 24.6427H18.8799C18.8799 22.5027 17.1399 20.7587 14.9959 20.7587C12.8519 20.7587 11.1119 22.4987 11.1119 24.6427H8.98792C8.98792 21.3307 11.6799 18.6387 14.9919 18.6387C18.3039 18.6387 20.9959 21.3307 20.9959 24.6427H21.0039Z" fill="white"/><path d="M23.1441 16.5594C21.0681 16.5594 19.0441 15.4834 17.9321 13.5594C17.1321 12.1714 16.9161 10.5514 17.3321 9.00338C17.7481 7.45538 18.7401 6.15938 20.1281 5.35938L21.1881 7.19538C20.2881 7.71538 19.6481 8.55137 19.3801 9.55137C19.1121 10.5514 19.2481 11.5994 19.7681 12.4954C20.2881 13.3914 21.1241 14.0354 22.1241 14.3034C23.1241 14.5714 24.1721 14.4354 25.0681 13.9154L26.1281 15.7514C25.1841 16.2954 24.1521 16.5554 23.1361 16.5554L23.1441 16.5594Z" fill="white"/><path d="M6.85607 16.5643C5.81607 16.5643 4.78807 16.2923 3.86407 15.7563L4.92407 13.9203C5.82407 14.4403 6.86807 14.5763 7.86807 14.3083C8.86807 14.0403 9.70807 13.3963 10.2241 12.5003C10.7401 11.6043 10.8801 10.5563 10.6121 9.55626C10.3441 8.55626 9.70007 7.71626 8.80407 7.20026L9.86407 5.36426C11.2521 6.16426 12.2481 7.46026 12.6601 9.00826C13.0761 10.5563 12.8641 12.1763 12.0601 13.5643C11.2561 14.9523 9.96408 15.9483 8.41608 16.3603C7.90008 16.5003 7.37207 16.5683 6.85207 16.5683L6.85607 16.5643Z" fill="white"/><path d="M15.0001 17.7233C16.3654 17.7233 17.4721 16.6165 17.4721 15.2513C17.4721 13.886 16.3654 12.7793 15.0001 12.7793C13.6349 12.7793 12.5281 13.886 12.5281 15.2513C12.5281 16.6165 13.6349 17.7233 15.0001 17.7233Z" fill="white"/></g><path d="M40.8887 23.3228V6.51172H43.5514V13.9131H51.3364V6.51172H53.9766V23.3228H51.3364V16.2825H43.5514V23.3228H40.8887Z" fill="black"/><path d="M56.7666 27.7981V11.2088H59.186V13.7149L58.8948 13.1326C59.342 12.4463 59.9382 11.909 60.6869 11.5208C61.4321 11.1326 62.2848 10.9385 63.238 10.9385C64.3888 10.9385 65.4217 11.2158 66.3402 11.7669C67.2588 12.318 67.9832 13.0737 68.5136 14.0269C69.0439 14.9835 69.3073 16.0581 69.3073 17.2504C69.3073 18.4428 69.0404 19.5208 68.5136 20.474C67.9832 21.4307 67.2623 22.1863 66.3541 22.7478C65.4425 23.3059 64.4061 23.5866 63.2415 23.5866C62.3021 23.5866 61.446 23.3925 60.6765 23.0043C59.907 22.6161 59.3143 22.058 58.8983 21.3267L59.3004 20.8553V27.7946H56.7701L56.7666 27.7981ZM62.9884 21.24C63.7059 21.24 64.3402 21.0702 64.8914 20.7236C65.4425 20.3804 65.8792 19.9055 66.2016 19.3024C66.524 18.6993 66.6834 18.0165 66.6834 17.2539C66.6834 16.4913 66.524 15.8154 66.2016 15.2158C65.8792 14.6196 65.4425 14.1482 64.8914 13.805C64.3402 13.4619 63.7059 13.2886 62.9884 13.2886C62.2709 13.2886 61.6574 13.4619 61.0959 13.805C60.5378 14.1482 60.0942 14.6196 59.7753 15.2158C59.4529 15.812 59.2935 16.4913 59.2935 17.2539C59.2935 18.0165 59.4529 18.6993 59.7753 19.3024C60.0942 19.9055 60.5378 20.3804 61.0959 20.7236C61.6574 21.0667 62.2848 21.24 62.9884 21.24Z" fill="black"/><path d="M71.7646 23.3193V6.37305H74.295V23.3228H71.7646V23.3193Z" fill="black"/><path d="M77.251 9.55126V6.63965H79.7813V9.55126H77.251ZM77.251 23.319V11.2081H79.7813V23.319H77.251Z" fill="black"/><path d="M81.5254 23.3189L85.7576 17.2531L81.5254 11.208H84.5029L87.9725 16.2687H86.541L90.0106 11.208H92.9881L88.7351 17.2531L92.9673 23.3189H89.9899L86.5652 18.2375H87.9517L84.5029 23.3189H81.5254Z" fill="black"/><defs><clipPath id="hdrClip"><rect width="30" height="30" fill="white"/></clipPath></defs></svg>
+  </a>
+  <nav class="hdr-nav">
+    <div class="nav-products">
+      <a href="#solutions" class="nav-products-trigger">Products <svg viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="nav-flyout">
+        <a href="#"><img src="assets/node-1.svg" alt="">Hplix Planix</a>
+        <a href="#"><img src="assets/node-7.svg" alt="">Hplix Chat</a>
+        <a href="#"><img src="assets/node-4.svg" alt="">Hplix Wiki</a>
+        <a href="#"><img src="assets/node-8.svg" alt="">Hplix Secret</a>
+        <a href="#"><img src="assets/node-5.svg" alt="">Hplix HR</a>
+        <a href="#"><img src="assets/node-3.svg" alt="">Hplix Risk</a>
+        <a href="#"><img src="assets/node-6.svg" alt="">Hplix Auth</a>
+      </div>
+    </div>
+    <a href="#">Pricing</a><a href="#">Blog</a><a href="#">Contact</a><a href="#">Download</a>
+  </nav>
+  <div class="hdr-actions"><a href="#" class="btn-login">Log in</a><a href="#" class="btn-signup">Try Hplix free</a></div>
+</div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline><source src="assets/hero-bg.mp4" type="video/mp4"></video>
+  <div class="hero-overlay"></div>
+  <div class="hero-upper">
+    <div class="ctn hero-content">
+      <div class="hero-text">
+        <p class="sec-label">One Platform. Infinite Possibilities.</p>
+        <h1 class="hero-h1">The Superapp for Work That Unifies Your Entire Business</h1>
+        <p class="hero-sub">Hplix unifies communication, project management, operations, and analytics into one seamless workspace, so your organization or team runs as one.</p>
+        <div class="hero-ctas">
+          <a href="#" class="btn btn-dark">Try Hplix free <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" stroke="white" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="#solutions" class="btn btn-ghost">View products</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg class="constellation-svg" viewBox="0 0 371 371" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs></defs>
+          <g class="c-orbit">
+            <line x1="185.5" y1="185.5" x2="185.5" y2="54.5" stroke="#D5D5D5" stroke-width=".5"/><line x1="185.5" y1="185.5" x2="278.1" y2="92.9" stroke="#D5D5D5" stroke-width=".5"/><line x1="185.5" y1="185.5" x2="316.5" y2="185.5" stroke="#D5D5D5" stroke-width=".5"/><line x1="185.5" y1="185.5" x2="278.1" y2="278.1" stroke="#D5D5D5" stroke-width=".5"/><line x1="185.5" y1="185.5" x2="185.5" y2="316.5" stroke="#D5D5D5" stroke-width=".5"/><line x1="185.5" y1="185.5" x2="92.9" y2="278.1" stroke="#D5D5D5" stroke-width=".5"/><line x1="185.5" y1="185.5" x2="54.5" y2="185.5" stroke="#D5D5D5" stroke-width=".5"/><line x1="185.5" y1="185.5" x2="92.9" y2="92.9" stroke="#D5D5D5" stroke-width=".5"/>
+            <line x1="185.5" y1="54.5" x2="278.13" y2="92.87" stroke="#D5D5D5" stroke-width=".5"/><line x1="278.13" y1="92.87" x2="316.5" y2="185.5" stroke="#D5D5D5" stroke-width=".5"/><line x1="316.5" y1="185.5" x2="278.13" y2="278.13" stroke="#D5D5D5" stroke-width=".5"/><line x1="278.13" y1="278.13" x2="185.5" y2="316.5" stroke="#D5D5D5" stroke-width=".5"/><line x1="185.5" y1="316.5" x2="92.87" y2="278.13" stroke="#D5D5D5" stroke-width=".5"/><line x1="92.87" y1="278.13" x2="54.5" y2="185.5" stroke="#D5D5D5" stroke-width=".5"/><line x1="54.5" y1="185.5" x2="92.87" y2="92.87" stroke="#D5D5D5" stroke-width=".5"/><line x1="92.87" y1="92.87" x2="185.5" y2="54.5" stroke="#D5D5D5" stroke-width=".5"/>
+            <line x1="185.5" y1="185.5" x2="185.5" y2="54.5" stroke="rgba(220,80,80,.55)" stroke-width="1" class="c-pulse-fwd" style="animation-delay:0s"/><line x1="185.5" y1="185.5" x2="278.1" y2="92.9" stroke="rgba(80,160,220,.5)" stroke-width="1" class="c-pulse-fwd" style="animation-delay:.45s"/><line x1="185.5" y1="185.5" x2="316.5" y2="185.5" stroke="rgba(80,200,120,.5)" stroke-width="1" class="c-pulse-fwd" style="animation-delay:.9s"/><line x1="185.5" y1="185.5" x2="278.1" y2="278.1" stroke="rgba(220,180,60,.45)" stroke-width="1" class="c-pulse-fwd" style="animation-delay:1.35s"/><line x1="185.5" y1="185.5" x2="185.5" y2="316.5" stroke="rgba(160,100,220,.45)" stroke-width="1" class="c-pulse-fwd" style="animation-delay:1.8s"/><line x1="185.5" y1="185.5" x2="92.9" y2="278.1" stroke="rgba(220,100,160,.45)" stroke-width="1" class="c-pulse-fwd" style="animation-delay:2.25s"/><line x1="185.5" y1="185.5" x2="54.5" y2="185.5" stroke="rgba(100,200,200,.45)" stroke-width="1" class="c-pulse-fwd" style="animation-delay:2.7s"/><line x1="185.5" y1="185.5" x2="92.9" y2="92.9" stroke="rgba(200,160,80,.45)" stroke-width="1" class="c-pulse-fwd" style="animation-delay:3.15s"/>
+            <line x1="185.5" y1="185.5" x2="185.5" y2="54.5" stroke="rgba(220,80,80,.3)" stroke-width="1" class="c-pulse-rev" style="animation-delay:1.5s"/><line x1="185.5" y1="185.5" x2="278.1" y2="92.9" stroke="rgba(80,160,220,.3)" stroke-width="1" class="c-pulse-rev" style="animation-delay:2s"/><line x1="185.5" y1="185.5" x2="316.5" y2="185.5" stroke="rgba(80,200,120,.3)" stroke-width="1" class="c-pulse-rev" style="animation-delay:2.5s"/><line x1="185.5" y1="185.5" x2="278.1" y2="278.1" stroke="rgba(220,180,60,.25)" stroke-width="1" class="c-pulse-rev" style="animation-delay:3s"/><line x1="185.5" y1="185.5" x2="185.5" y2="316.5" stroke="rgba(160,100,220,.25)" stroke-width="1" class="c-pulse-rev" style="animation-delay:.5s"/><line x1="185.5" y1="185.5" x2="92.9" y2="278.1" stroke="rgba(220,100,160,.25)" stroke-width="1" class="c-pulse-rev" style="animation-delay:1s"/><line x1="185.5" y1="185.5" x2="54.5" y2="185.5" stroke="rgba(100,200,200,.25)" stroke-width="1" class="c-pulse-rev" style="animation-delay:1.5s"/><line x1="185.5" y1="185.5" x2="92.9" y2="92.9" stroke="rgba(200,160,80,.25)" stroke-width="1" class="c-pulse-rev" style="animation-delay:2s"/>
+            <line x1="185.5" y1="54.5" x2="278.13" y2="92.87" stroke="rgba(180,120,120,.4)" stroke-width="1" class="c-pulse-ring" style="animation-delay:0s"/><line x1="278.13" y1="92.87" x2="316.5" y2="185.5" stroke="rgba(120,150,180,.4)" stroke-width="1" class="c-pulse-ring" style="animation-delay:.56s"/><line x1="316.5" y1="185.5" x2="278.13" y2="278.13" stroke="rgba(120,180,140,.35)" stroke-width="1" class="c-pulse-ring" style="animation-delay:1.12s"/><line x1="278.13" y1="278.13" x2="185.5" y2="316.5" stroke="rgba(180,160,100,.35)" stroke-width="1" class="c-pulse-ring" style="animation-delay:1.68s"/><line x1="185.5" y1="316.5" x2="92.87" y2="278.13" stroke="rgba(140,110,170,.35)" stroke-width="1" class="c-pulse-ring" style="animation-delay:2.24s"/><line x1="92.87" y1="278.13" x2="54.5" y2="185.5" stroke="rgba(180,120,150,.35)" stroke-width="1" class="c-pulse-ring" style="animation-delay:2.8s"/><line x1="54.5" y1="185.5" x2="92.87" y2="92.87" stroke="rgba(120,170,170,.35)" stroke-width="1" class="c-pulse-ring" style="animation-delay:3.36s"/><line x1="92.87" y1="92.87" x2="185.5" y2="54.5" stroke="rgba(170,150,110,.35)" stroke-width="1" class="c-pulse-ring" style="animation-delay:3.92s"/>
+            <g transform="translate(185.5,54.5)"><g class="c-upright"><circle r="22.5" fill="#F0F0F0" stroke="rgba(55,55,55,.07)" stroke-width=".5"/><image href="assets/node-1.svg" x="-10" y="-10" width="20" height="20"/></g></g>
+            <g transform="translate(278.13,92.87)"><g class="c-upright"><circle r="22.5" fill="#F0F0F0" stroke="rgba(55,55,55,.07)" stroke-width=".5"/><image href="assets/node-7.svg" x="-10" y="-10" width="20" height="20"/></g></g>
+            <g transform="translate(316.5,185.5)"><g class="c-upright"><circle r="22.5" fill="#F0F0F0" stroke="rgba(55,55,55,.07)" stroke-width=".5"/><image href="assets/node-4.svg" x="-10" y="-10" width="20" height="20"/></g></g>
+            <g transform="translate(278.13,278.13)"><g class="c-upright"><circle r="22.5" fill="#F0F0F0" stroke="rgba(55,55,55,.07)" stroke-width=".5"/><image href="assets/node-6.svg" x="-10" y="-10" width="20" height="20"/></g></g>
+            <g transform="translate(185.5,316.5)"><g class="c-upright"><circle r="22.5" fill="#F0F0F0" stroke="rgba(55,55,55,.07)" stroke-width=".5"/><image href="assets/node-2.svg" x="-10" y="-10" width="20" height="20"/></g></g>
+            <g transform="translate(92.87,278.13)"><g class="c-upright"><circle r="22.5" fill="#F0F0F0" stroke="rgba(55,55,55,.07)" stroke-width=".5"/><image href="assets/node-8.svg" x="-10" y="-10" width="20" height="20"/></g></g>
+            <g transform="translate(54.5,185.5)"><g class="c-upright"><circle r="22.5" fill="#F0F0F0" stroke="rgba(55,55,55,.07)" stroke-width=".5"/><image href="assets/node-3.svg" x="-10" y="-10" width="20" height="20"/></g></g>
+            <g transform="translate(92.87,92.87)"><g class="c-upright"><circle r="22.5" fill="#F0F0F0" stroke="rgba(55,55,55,.07)" stroke-width=".5"/><image href="assets/node-5.svg" x="-10" y="-10" width="20" height="20"/></g></g>
+          </g>
+          <rect x="149.5" y="149.5" width="72" height="72" rx="18" fill="#242424"/><path d="M199.909 208.643H194.812C194.812 203.507 190.636 199.321 185.49 199.321C180.345 199.321 176.169 203.497 176.169 208.643H171.071C171.071 200.694 177.532 194.233 185.481 194.233C193.429 194.233 199.89 200.694 199.89 208.643H199.909Z" fill="white"/><path d="M205.046 189.242C200.063 189.242 195.206 186.66 192.537 182.042C190.617 178.711 190.099 174.823 191.097 171.108C192.095 167.393 194.476 164.282 197.807 162.362L200.351 166.769C198.191 168.017 196.655 170.023 196.012 172.423C195.369 174.823 195.695 177.338 196.943 179.489C198.191 181.639 200.198 183.185 202.598 183.828C204.998 184.471 207.513 184.145 209.663 182.897L212.207 187.303C209.942 188.609 207.465 189.233 205.027 189.233L205.046 189.242Z" fill="white"/><path d="M165.955 189.254C163.459 189.254 160.991 188.601 158.774 187.315L161.318 182.908C163.478 184.156 165.983 184.483 168.383 183.84C170.783 183.196 172.799 181.651 174.038 179.5C175.276 177.35 175.612 174.835 174.969 172.435C174.326 170.035 172.78 168.019 170.63 166.78L173.174 162.374C176.505 164.294 178.895 167.404 179.884 171.12C180.883 174.835 180.374 178.723 178.444 182.054C176.515 185.385 173.414 187.776 169.699 188.764C168.46 189.1 167.193 189.264 165.945 189.264L165.955 189.254Z" fill="white"/><path d="M185.5 192.036C188.777 192.036 191.433 189.38 191.433 186.104C191.433 182.827 188.777 180.171 185.5 180.171C182.224 180.171 179.568 182.827 179.568 186.104C179.568 189.38 182.224 192.036 185.5 192.036Z" fill="white"/>
+          <style>.c-orbit circle{filter:drop-shadow(0 0 20px #fff) drop-shadow(0 0 32px #fff)}</style>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="hero-lower"><div class="hero-showcase-inner"><img src="assets/ui-showcase-2.svg" alt="Hplix UI preview"></div></div>
+  <div class="hero-decor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 102" fill="none" preserveAspectRatio="none"><path d="M0 0C0 0 433.5 88.5 960 88.5C1486.5 88.5 1920 0 1920 0V102H960H0V0Z" fill="white"/></svg></div>
+</section>
+
+<!-- ===== TRUST BADGES ===== -->
+<section class="sec-trust">
+<div class="ctn">
+  <p class="trust-desc">Secured by global standards. Trusted by enterprises and teams.</p>
+  <div class="trust-badges reveal">
+    <div class="trust-badge">
+      <img src="assets/left-wreath.svg" alt="" class="trust-badge-wreath">
+      <div class="trust-badge-text"><strong>ISO 27001</strong><span>Certified</span></div>
+      <img src="assets/right-wreath.svg" alt="" class="trust-badge-wreath">
+    </div>
+    <div class="trust-badge">
+      <img src="assets/left-wreath.svg" alt="" class="trust-badge-wreath">
+      <div class="trust-badge-text"><strong>GDPR</strong><span>Compliant</span></div>
+      <img src="assets/right-wreath.svg" alt="" class="trust-badge-wreath">
+    </div>
+    <div class="trust-badge">
+      <img src="assets/left-wreath.svg" alt="" class="trust-badge-wreath">
+      <div class="trust-badge-text"><strong>AWS Hosted</strong><span>Enterprise Grade</span></div>
+      <img src="assets/right-wreath.svg" alt="" class="trust-badge-wreath">
+    </div>
+    <div class="trust-badge">
+      <img src="assets/left-wreath.svg" alt="" class="trust-badge-wreath">
+      <div class="trust-badge-text"><strong>OIDC</strong><span>Standards Based</span></div>
+      <img src="assets/right-wreath.svg" alt="" class="trust-badge-wreath">
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== PROBLEM ===== -->
+<section class="sec-problem">
+<div class="ctn">
+  <div class="prob-header reveal">
+    <p class="sec-label">The Problem</p>
+    <h2 class="sec-title sec-title--dark">App Fatigue Is Killing Productivity.</h2>
+    <p class="sec-desc">The average enterprise uses 110+ SaaS applications. The result? Scattered data, fragmented workflows, security risks, and costs that spiral out of control.</p>
+  </div>
+  <div class="prob-grid card-glass reveal">
+    <div class="prob-card"><div class="prob-lottie" id="lottie-tools"></div><h3>Tools Overload</h3><p>Your team switches between 10+ apps daily, losing focus and productivity.</p></div>
+    <div class="prob-card"><div class="prob-lottie" id="lottie-time"></div><h3>Time Wasted</h3><p>Employees spend 2+ hours per day just context-switching between platforms.</p></div>
+    <div class="prob-card"><div class="prob-lottie" id="lottie-costs"></div><h3>Spiraling Costs</h3><p>Multiple subscriptions add up to $50K+ annually for tools that barely talk to each other.</p></div>
+    <div class="prob-card"><div class="prob-lottie" id="lottie-security"></div><h3>Security Gaps</h3><p>Fragmented tools create compliance nightmares and vulnerability exposure.</p></div>
+  </div>
+  <div class="prob-connector">
+    <p class="prob-connector-text">Sound familiar?<br>There's a better way.</p>
+    <div class="prob-connector-line"></div>
+  </div>
+</div>
+</section>
+
+<!-- ===== SOLUTIONS ===== -->
+<section class="sec-solutions" id="solutions">
+<div class="ctn">
+  <div class="sol-connector"><div class="sol-connector-line"></div></div>
+  <div class="sol-header reveal">
+    <p class="sec-label">Solutions</p>
+    <h2 class="sec-title sec-title--dark">One Ecosystem.<br>A lot of Powerful Products.</h2>
+    <p class="sec-desc">Hplix unifies collaboration, security, HR, and integrations into a seamless superapp. Replace your tool stack and empower your team.</p>
+  </div>
+  <div class="sol-grid reveal">
+    <div class="sol-card card-glass"><img src="assets/node-1.svg" class="sol-card-icon" alt=""><h3>Hplix Planix</h3><p>Your single source of truth for planning, tracking, and delivering projects with AI insights.</p><a href="#" class="sol-card-link">Explore →</a></div>
+    <div class="sol-card card-glass"><img src="assets/node-7.svg" class="sol-card-icon" alt=""><h3>Hplix Chat</h3><p>Work Operations Center. Messaging meets notifications.</p><a href="#" class="sol-card-link">Explore →</a></div>
+    <div class="sol-card card-glass"><img src="assets/node-4.svg" class="sol-card-icon" alt=""><h3>Hplix Wiki</h3><p>Your Team Knowledge Hub. Documents &amp; SOPs.</p><a href="#" class="sol-card-link">Explore →</a></div>
+    <div class="sol-card card-glass"><img src="assets/node-8.svg" class="sol-card-icon" alt=""><h3>Hplix Secret</h3><p>Secure Vault for Teams. Share passwords, API keys, and 2FA codes with military-grade encryption.</p><a href="#" class="sol-card-link">Explore →</a></div>
+    <div class="sol-card card-glass"><img src="assets/node-5.svg" class="sol-card-icon" alt=""><h3>Hplix HR</h3><p>Complete HR Suite. Leave, Recruitment &amp; Assets.</p><a href="#" class="sol-card-link">Explore →</a></div>
+    <div class="sol-card card-glass"><img src="assets/node-3.svg" class="sol-card-icon" alt=""><h3>Hplix Risk</h3><p>Proactive Risk Assessment. ISO 27001 aligned.</p><a href="#" class="sol-card-link">Explore →</a></div>
+    <div class="sol-card card-glass"><img src="assets/node-6.svg" class="sol-card-icon" alt=""><h3>Hplix Auth</h3><p>Identity Platform Simplified. OIDC &amp; SSO.</p><a href="#" class="sol-card-link">Explore →</a></div>
+  </div>
+</div>
+</section>
+
+<!-- ===== APP PREVIEW ===== -->
+<section class="sec-preview">
+<div class="preview-decor">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 60" fill="none" preserveAspectRatio="none">
+    <path d="M0 60C0 60 433.5 0 960 0C1486.5 0 1920 60 1920 60V0H0V60Z" fill="white"/>
+  </svg>
+</div>
+<div class="ctn">
+  <div class="preview-header reveal">
+    <p class="sec-label sec-label--light">App Preview</p>
+    <h2 class="sec-title sec-title--light">Your Whole Business, in One Place.</h2>
+  </div>
+  <div class="preview-stage" id="previewStage">
+    <div class="preview-stack">
+      <div class="preview-card" data-pos="0" data-idx="0"><img src="assets/app-preview_members.png" alt="Members"></div>
+      <div class="preview-card" data-pos="1" data-idx="1"><img src="assets/app-preview_leave.png" alt="Leave"></div>
+      <div class="preview-card" data-pos="2" data-idx="2"><img src="assets/app-preview_overtime.png" alt="Overtime"></div>
+      <div class="preview-card" data-pos="3" data-idx="3"><img src="assets/app-preview_timesheets.png" alt="Timesheets"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="sec-features">
+<div class="ctn">
+  <div class="feat-header reveal">
+    <p class="sec-label sec-label--light">Features</p>
+    <h2 class="sec-title sec-title--light">Everything You Need. Nothing You Don't.</h2>
+    <p class="sec-desc sec-desc--light" style="margin-inline:auto">All the capabilities your business needs, working together in one platform.</p>
+  </div>
+  <div class="feat-stage" id="featStage">
+    <div class="feat-center">
+      <svg viewBox="0 0 75 75" fill="none"><path d="M52.5097 61.6077H47.1997C47.1997 56.2577 42.8497 51.8977 37.4897 51.8977C32.1297 51.8977 27.7797 56.2477 27.7797 61.6077H22.4697C22.4697 53.3277 29.1997 46.5977 37.4797 46.5977C45.7597 46.5977 52.4897 53.3277 52.4897 61.6077H52.5097Z" fill="white"/><path d="M57.8602 41.3984C52.6702 41.3984 47.6102 38.7084 44.8302 33.8984C42.8302 30.4284 42.2902 26.3784 43.3302 22.5084C44.3702 18.6384 46.8502 15.3984 50.3202 13.3984L52.9702 17.9884C50.7202 19.2884 49.1202 21.3784 48.4502 23.8784C47.7802 26.3784 48.1202 28.9984 49.4202 31.2384C50.7202 33.4784 52.8102 35.0884 55.3102 35.7584C57.8102 36.4284 60.4302 36.0884 62.6702 34.7884L65.3202 39.3784C62.9602 40.7384 60.3802 41.3884 57.8402 41.3884Z" fill="white"/><path d="M17.1402 41.4102C14.5402 41.4102 11.9702 40.7302 9.66016 39.3902L12.3102 34.8002C14.5602 36.1002 17.1702 36.4402 19.6702 35.7702C22.1702 35.1002 24.2702 33.4902 25.5602 31.2502C26.8502 29.0102 27.2002 26.3902 26.5302 23.8902C25.8602 21.3902 24.2502 19.2902 22.0102 18.0002L24.6602 13.4102C28.1302 15.4102 30.6202 18.6502 31.6502 22.5202C32.6902 26.3902 32.1602 30.4402 30.1502 33.9102C28.1402 37.3802 24.9102 39.8702 21.0402 40.9002C19.7502 41.2502 18.4302 41.4202 17.1302 41.4202Z" fill="white"/><path d="M37.5003 44.3092C40.9134 44.3092 43.6803 41.5423 43.6803 38.1292C43.6803 34.7161 40.9134 31.9492 37.5003 31.9492C34.0872 31.9492 31.3203 34.7161 31.3203 38.1292C31.3203 41.5423 34.0872 44.3092 37.5003 44.3092Z" fill="white"/></svg>
+    </div>
+    <div class="feat-scene"><div class="feat-ring" id="featRing"></div></div>
+  </div>
+</div>
+<div class="feat-decor-bottom">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 60" fill="none" preserveAspectRatio="none">
+    <path d="M0 0C0 0 433.5 60 960 60C1486.5 60 1920 0 1920 0V60H0V0Z" fill="#f7f7f7"/>
+  </svg>
+</div>
+</section>
+
+<!-- ===== SECURITY ===== -->
+<section class="sec-security">
+<div class="ctn">
+  <div class="security-header reveal">
+    <p class="sec-label">Enterprise-Grade Security</p>
+    <h2 class="sec-title sec-title--dark">Your Data Security Is Our Top Priority</h2>
+    <p class="sec-desc">Hplix is built on a foundation of trust. With ISO 27001 certification, AWS infrastructure, and end-to-end encryption, your business data is protected by the same security standards used by Fortune 500 companies.</p>
+  </div>
+  <div class="security-grid reveal">
+    <div class="security-card">
+      <div class="security-card-icon"><img src="assets/encrypt.svg" alt="" width="20" height="20"></div>
+      <div><h3>End-to-End Encryption</h3><p>Military-grade AES/RSA encryption for data at rest and in transit. Your secrets stay secret.</p></div>
+    </div>
+    <div class="security-card">
+      <div class="security-card-icon"><img src="assets/security-validation.svg" alt="" width="20" height="20"></div>
+      <div><h3>AWS Infrastructure</h3><p>Hosted on enterprise-grade AWS infrastructure with 99.99% uptime SLA and automatic failover.</p></div>
+    </div>
+    <div class="security-card">
+      <div class="security-card-icon"><img src="assets/diploma.svg" alt="" width="20" height="20"></div>
+      <div><h3>ISO 27001</h3><p>Full compliance with international information security management standards.</p></div>
+    </div>
+    <div class="security-card">
+      <div class="security-card-icon"><img src="assets/document-validation.svg" alt="" width="20" height="20"></div>
+      <div><h3>GDPR Compliant</h3><p>Complete data protection and privacy compliance for European operations.</p></div>
+    </div>
+    <div class="security-card">
+      <div class="security-card-icon"><img src="assets/property-search.svg" alt="" width="20" height="20"></div>
+      <div><h3>Audit Logs</h3><p>Real-time security monitoring with comprehensive audit trails for complete visibility.</p></div>
+    </div>
+    <div class="security-card">
+      <div class="security-card-icon"><img src="assets/structure-check.svg" alt="" width="20" height="20"></div>
+      <div><h3>Zero-Trust</h3><p>Every request is authenticated and authorized. No implicit trust, maximum security.</p></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="sec-testimonials">
+<div class="testimonial-header reveal">
+  <div class="ctn">
+    <h2 class="sec-title sec-title--dark">Built for Teams That Demand More from Their Workspace.</h2>
+  </div>
+</div>
+<div class="testimonial-track-wrap">
+  <div class="testimonial-fade-l"></div>
+  <div class="testimonial-track" id="testimonialTrack">
+    <div class="testimonial-card"><blockquote>"Hplix replaced 6 tools for us. Onboarding went from 2 weeks to 2 days."</blockquote><div class="testimonial-author"><div class="testimonial-avatar">SC</div><div><div class="testimonial-name">Sarah Chen</div><div class="testimonial-role">COO, ScaleVentures</div></div></div></div>
+    <div class="testimonial-card"><blockquote>"ISO 27001, audit logs, zero-trust — everything our compliance team needed."</blockquote><div class="testimonial-author"><div class="testimonial-avatar">MW</div><div><div class="testimonial-name">Marcus Weber</div><div class="testimonial-role">CTO, FinLedger</div></div></div></div>
+    <div class="testimonial-card"><blockquote>"Everything flows automatically now. No more syncing data between HR and PM tools."</blockquote><div class="testimonial-author"><div class="testimonial-avatar">LT</div><div><div class="testimonial-name">Linh Tran</div><div class="testimonial-role">Head of People, Innovex</div></div></div></div>
+    <div class="testimonial-card"><blockquote>"Planix combined with client billing in the same platform — it's a game changer."</blockquote><div class="testimonial-author"><div class="testimonial-avatar">JP</div><div><div class="testimonial-name">James Park</div><div class="testimonial-role">Project Director, BuildCo</div></div></div></div>
+    <div class="testimonial-card"><blockquote>"We evaluated ClickUp, Monday, and Asana. Hplix's unified approach can't be matched."</blockquote><div class="testimonial-author"><div class="testimonial-avatar">AH</div><div><div class="testimonial-name">Amira Hassan</div><div class="testimonial-role">VP Operations, NovaTech</div></div></div></div>
+    <div class="testimonial-card"><blockquote>"Password Vault and Access Control transformed how we handle credentials."</blockquote><div class="testimonial-author"><div class="testimonial-avatar">DK</div><div><div class="testimonial-name">Daniel Kim</div><div class="testimonial-role">IT Director, CyberFlow</div></div></div></div>
+  </div>
+  <div class="testimonial-fade-r"></div>
+</div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="sec-cta">
+<div class="ctn cta-content reveal">
+  <h2 class="sec-title sec-title--light">Ready to Unify Your Work Ecosystem?</h2>
+  <p class="sec-desc sec-desc--light" style="margin-inline:auto">Join forward-thinking organizations that have consolidated their tools, reduced costs, and transformed productivity with Hplix.</p>
+  <div class="cta-ctas">
+    <a href="#" class="btn btn-white">Try Hplix free <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="#" class="btn btn-ghost--light">Contact us</a>
+  </div>
+</div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+<div class="ctn">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="footer-brand-logo">
+        <svg width="105" height="32" viewBox="0 0 93 30" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#ftrClip)"><path d="M21.108 0.0566406H8.892C3.98108 0.0566406 0 4.03773 0 8.94864V21.1646C0 26.0756 3.98108 30.0566 8.892 30.0566H21.108C26.0189 30.0566 30 26.0756 30 21.1646V8.94864C30 4.03773 26.0189 0.0566406 21.108 0.0566406Z" fill="white"/><path d="M21.0039 24.6427H18.8799C18.8799 22.5027 17.1399 20.7587 14.9959 20.7587C12.8519 20.7587 11.1119 22.4987 11.1119 24.6427H8.98792C8.98792 21.3307 11.6799 18.6387 14.9919 18.6387C18.3039 18.6387 20.9959 21.3307 20.9959 24.6427H21.0039Z" fill="#1a1a1a"/><path d="M23.1441 16.5594C21.0681 16.5594 19.0441 15.4834 17.9321 13.5594C17.1321 12.1714 16.9161 10.5514 17.3321 9.00338C17.7481 7.45538 18.7401 6.15938 20.1281 5.35938L21.1881 7.19538C20.2881 7.71538 19.6481 8.55137 19.3801 9.55137C19.1121 10.5514 19.2481 11.5994 19.7681 12.4954C20.2881 13.3914 21.1241 14.0354 22.1241 14.3034C23.1241 14.5714 24.1721 14.4354 25.0681 13.9154L26.1281 15.7514C25.1841 16.2954 24.1521 16.5554 23.1361 16.5554L23.1441 16.5594Z" fill="#1a1a1a"/><path d="M6.85607 16.5643C5.81607 16.5643 4.78807 16.2923 3.86407 15.7563L4.92407 13.9203C5.82407 14.4403 6.86807 14.5763 7.86807 14.3083C8.86807 14.0403 9.70807 13.3963 10.2241 12.5003C10.7401 11.6043 10.8801 10.5563 10.6121 9.55626C10.3441 8.55626 9.70007 7.71626 8.80407 7.20026L9.86407 5.36426C11.2521 6.16426 12.2481 7.46026 12.6601 9.00826C13.0761 10.5563 12.8641 12.1763 12.0601 13.5643C11.2561 14.9523 9.96408 15.9483 8.41608 16.3603C7.90008 16.5003 7.37207 16.5683 6.85207 16.5683L6.85607 16.5643Z" fill="#1a1a1a"/><path d="M15.0001 17.7233C16.3654 17.7233 17.4721 16.6165 17.4721 15.2513C17.4721 13.886 16.3654 12.7793 15.0001 12.7793C13.6349 12.7793 12.5281 13.886 12.5281 15.2513C12.5281 16.6165 13.6349 17.7233 15.0001 17.7233Z" fill="#1a1a1a"/></g><path d="M40.8887 23.3228V6.51172H43.5514V13.9131H51.3364V6.51172H53.9766V23.3228H51.3364V16.2825H43.5514V23.3228H40.8887Z" fill="white"/><path d="M56.7666 27.7981V11.2088H59.186V13.7149L58.8948 13.1326C59.342 12.4463 59.9382 11.909 60.6869 11.5208C61.4321 11.1326 62.2848 10.9385 63.238 10.9385C64.3888 10.9385 65.4217 11.2158 66.3402 11.7669C67.2588 12.318 67.9832 13.0737 68.5136 14.0269C69.0439 14.9835 69.3073 16.0581 69.3073 17.2504C69.3073 18.4428 69.0404 19.5208 68.5136 20.474C67.9832 21.4307 67.2623 22.1863 66.3541 22.7478C65.4425 23.3059 64.4061 23.5866 63.2415 23.5866C62.3021 23.5866 61.446 23.3925 60.6765 23.0043C59.907 22.6161 59.3143 22.058 58.8983 21.3267L59.3004 20.8553V27.7946H56.7701L56.7666 27.7981ZM62.9884 21.24C63.7059 21.24 64.3402 21.0702 64.8914 20.7236C65.4425 20.3804 65.8792 19.9055 66.2016 19.3024C66.524 18.6993 66.6834 18.0165 66.6834 17.2539C66.6834 16.4913 66.524 15.8154 66.2016 15.2158C65.8792 14.6196 65.4425 14.1482 64.8914 13.805C64.3402 13.4619 63.7059 13.2886 62.9884 13.2886C62.2709 13.2886 61.6574 13.4619 61.0959 13.805C60.5378 14.1482 60.0942 14.6196 59.7753 15.2158C59.4529 15.812 59.2935 16.4913 59.2935 17.2539C59.2935 18.0165 59.4529 18.6993 59.7753 19.3024C60.0942 19.9055 60.5378 20.3804 61.0959 20.7236C61.6574 21.0667 62.2848 21.24 62.9884 21.24Z" fill="white"/><path d="M71.7646 23.3193V6.37305H74.295V23.3228H71.7646V23.3193Z" fill="white"/><path d="M77.251 9.55126V6.63965H79.7813V9.55126H77.251ZM77.251 23.319V11.2081H79.7813V23.319H77.251Z" fill="white"/><path d="M81.5254 23.3189L85.7576 17.2531L81.5254 11.208H84.5029L87.9725 16.2687H86.541L90.0106 11.208H92.9881L88.7351 17.2531L92.9673 23.3189H89.9899L86.5652 18.2375H87.9517L84.5029 23.3189H81.5254Z" fill="white"/><defs><clipPath id="ftrClip"><rect width="30" height="30" fill="white"/></clipPath></defs></svg>
+      </a>
+      <p class="footer-brand-desc">The superapp for work that unifies your entire business in one platform.</p>
+      <div class="footer-contact">
+        <div class="footer-contact-item"><img src="assets/mail-01.svg" alt="">enterprise&#64;hplix&#46;com</div>
+        <div class="footer-contact-item"><img src="assets/call-02.svg" alt="">+84 78 76 18382</div>
+        <div class="footer-contact-item"><img src="assets/location-05.svg" alt="">72 Đỗ Bá, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng 550000, Vietnam</div>
+      </div>
+    </div>
+    <div class="footer-col"><div class="footer-col-title">Solutions</div><div class="footer-col-links"><a href="#">Hplix Planix</a><a href="#">Hplix Chat</a><a href="#">Hplix Wiki</a><a href="#">Hplix Secret</a><a href="#">Hplix HR</a><a href="#">Hplix Risk</a><a href="#">Hplix Auth</a></div></div>
+    <div class="footer-col"><div class="footer-col-title">Company</div><div class="footer-col-links"><a href="#">About Us</a><a href="#">Pricing</a><a href="#">Contact</a></div></div>
+    <div class="footer-col"><div class="footer-col-title">Resources</div><div class="footer-col-links"><a href="#">Blogs</a><a href="#">Documentation</a><a href="#">API Reference</a></div></div>
+    <div class="footer-col"><div class="footer-col-title">Legal &amp; Compliance</div><div class="footer-col-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a></div></div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Hplix. All rights reserved.</span>
+    <div class="footer-socials"><a href="#">LinkedIn</a><a href="#">X</a><a href="#">Facebook</a></div>
+  </div>
+</div>
+<div class="footer-decor footer-decor--left"><img src="assets/decor-left-bot.svg" alt="" style="width:217px;height:160px"></div>
+<div class="footer-decor footer-decor--right"><img src="assets/decor-right-bot.svg" alt="" style="width:162px;height:160px"></div>
+</footer>
+
+<script>
+// Lottie
+if(typeof lottie!=='undefined'){
+  [{id:'lottie-tools',p:'assets/tools-overload.json'},{id:'lottie-time',p:'assets/time-wasted.json'},{id:'lottie-costs',p:'assets/spiraling-costs.json'},{id:'lottie-security',p:'assets/security-gaps.json'}].forEach(l=>{
+    lottie.loadAnimation({container:document.getElementById(l.id),renderer:'svg',loop:true,autoplay:true,path:l.p});
+  });
+}
+
+// Showcase drag (mobile)
+(function(){
+  const el=document.querySelector('.hero-lower');if(!el)return;
+  function cs(){if(window.innerWidth<=768)el.scrollLeft=(el.scrollWidth-el.clientWidth)/2}
+  cs();window.addEventListener('resize',cs);
+  let d=false,sx,sl;
+  el.addEventListener('pointerdown',function(e){if(window.innerWidth>768)return;d=true;sx=e.clientX;sl=el.scrollLeft;el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',function(e){if(!d)return;el.scrollLeft=sl-(e.clientX-sx)});
+  el.addEventListener('pointerup',function(){d=false});
+  el.addEventListener('pointercancel',function(){d=false});
+})();
+
+// Solutions card flat rotate on hover
+(function(){
+  document.querySelectorAll('.sol-card').forEach(card=>{
+    card.addEventListener('mouseenter',function(){this.style.transform='rotate(1.2deg)'});
+    card.addEventListener('mouseleave',function(){this.style.transform=''});
+  });
+})();
+
+// App Preview — card stack
+(function(){
+  const stage=document.getElementById('previewStage');if(!stage)return;
+  const cards=[...stage.querySelectorAll('.preview-card')];
+  let order=[0,1,2,3],busy=false,hovered=false,timer=null;
+  function render(){cards.forEach(c=>{c.classList.remove('exiting');c.dataset.pos=order.indexOf(+c.dataset.idx)})}
+  function next(){if(busy)return;busy=true;const topCard=cards[order[0]];topCard.classList.add('exiting');setTimeout(()=>{order.push(order.shift());render();busy=false},400)}
+  stage.addEventListener('click',()=>{next();clearInterval(timer);autoStart()});
+  stage.addEventListener('mouseenter',()=>{hovered=true});
+  stage.addEventListener('mouseleave',()=>{hovered=false});
+  function autoStart(){timer=setInterval(()=>{if(!hovered)next()},4000)}
+  autoStart();render();
+})();
+
+// Features 3D carousel
+(function(){
+  const feats=[
+    {n:'Members',d:'Connect with colleagues and manage workspace members.',ic:'01'},
+    {n:'Roles & Depts',d:'View org charts and define access permissions.',ic:'14'},
+    {n:'Leave',d:'Submit and manage time-off requests.',ic:'02'},
+    {n:'Overtime',d:'Log and review team overtime hours.',ic:'03'},
+    {n:'Timesheets',d:'Submit and track project working hours.',ic:'04'},
+    {n:'Recruitment',d:'Track candidates and manage hiring pipelines.',ic:'05'},
+    {n:'Projects',d:'Collaborate on and manage workspace projects.',ic:'07'},
+    {n:'Planix',d:'View roadmaps and allocate project resources.',ic:'08'},
+    {n:'Recurring Tasks',d:'Set up and automate repeating tasks.',ic:'10'},
+    {n:'Clients',d:'Access profiles and manage client relationships.',ic:'06'},
+    {n:'Invoices',d:'Create, submit, and track billing invoices.',ic:'11'},
+    {n:'Communications',d:'Chat and collaborate with your team.',ic:'09'},
+    {n:'Documents',d:'Create, read, and manage company documents.',ic:'13'},
+    {n:'Company Assets',d:'Request and track physical company assets.',ic:'12'},
+    {n:'Secure Share',d:'Safely share files internally and externally.',ic:'22'},
+    {n:'Accounts Mgmt',d:'Manage your profile and workspace accounts.',ic:'15'},
+    {n:'Access Control',d:'Request and manage data access permissions.',ic:'16'},
+    {n:'Password Vault',d:'Securely store, access, and share credentials.',ic:'19'},
+    {n:'Risk Mgmt',d:'Report, identify, and mitigate operational risks.',ic:'20'},
+    {n:'Integrations',d:'Connect Hplix with your favorite tools.',ic:'21'},
+    {n:'Connected Accts',d:'Link and manage personal third-party accounts.',ic:'17'},
+    {n:'Custom Apps',d:'Use and manage custom internal extensions.',ic:'18'},
+    {n:'Notifications',d:'Customize your personal alert preferences.',ic:'23'}
+  ];
+  const ring=document.getElementById('featRing');const total=feats.length;const radius=520;
+  feats.forEach((f,i)=>{
+    const angle=(i/total)*360;const card=document.createElement('div');
+    card.className='feat-card';card.style.transform='rotateY('+angle+'deg) translateZ('+radius+'px)';
+    card.style.marginLeft='-60px';card.style.marginTop='-40px';
+    card.innerHTML='<div class="feat-card-ic"><img src="assets/feat-icons/'+f.ic+'.svg" alt=""></div><h4>'+f.n+'</h4><p>'+f.d+'</p>';
+    ring.appendChild(card);
+  });
+  let angle=0,dragging=false,dragStartX=0,dragStartAngle=0,hovering=false;
+  (function tick(){if(!dragging&&!hovering){angle+=0.1;ring.style.transform='rotateY('+angle+'deg)'}requestAnimationFrame(tick)})();
+  const stage=document.getElementById('featStage');
+  stage.addEventListener('pointerdown',function(e){dragging=true;dragStartX=e.clientX;dragStartAngle=angle;stage.setPointerCapture(e.pointerId)});
+  stage.addEventListener('pointermove',function(e){if(!dragging)return;angle=dragStartAngle+(e.clientX-dragStartX)*0.3;ring.style.transform='rotateY('+angle+'deg)'});
+  stage.addEventListener('pointerup',function(){dragging=false});
+  stage.addEventListener('pointercancel',function(){dragging=false});
+  ring.addEventListener('mouseenter',function(){hovering=true});
+  ring.addEventListener('mouseleave',function(){hovering=false});
+})();
+
+
+// Testimonials - duplicate for infinite scroll
+(function(){
+  const track=document.getElementById('testimonialTrack');if(!track)return;
+  const cards=[...track.children];cards.forEach(c=>track.appendChild(c.cloneNode(true)));
+})();
+
+// Lazy reveal — IntersectionObserver
+(function(){
+  const els=document.querySelectorAll('.reveal');
+  if(!els.length)return;
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('is-visible'));return}
+  const io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}
+    });
+  },{threshold:0.15,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
